@@ -1,0 +1,1751 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="Familia by Scola Software. Financial stability for every family.">
+
+  <meta name="theme-color" content="#56816C">
+
+  <title>Familia — Financial Stability for Every Family</title>
+
+  <style>
+    :root {
+      --sage: #56816C;
+      --sage-dark: #355B49;
+      --gold: #D4AD68;
+      --cream: #F5F1E8;
+      --background: #FCFBF8;
+      --surface: #FFFFFF;
+      --text: #24382D;
+      --muted: #64746B;
+      --border: #E1E7E0;
+      --shadow: 0 12px 40px rgba(53,91,73,.08);
+    }
+
+    [data-theme="dark"] {
+      --background: #121C17;
+      --surface: #1D2A22;
+      --cream: #223329;
+      --text: #F1F4EF;
+      --muted: #B0BDB3;
+      --border: #34463B;
+      --sage-dark: #A8CDB5;
+      --shadow: 0 12px 40px rgba(0,0,0,.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 80px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 43px;
+      height: 43px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      line-height: 1;
+      color: var(--sage-dark);
+    }
+
+    .brand-subtitle {
+      display: block;
+      font-size: 8px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--sage);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      min-width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform .2s, opacity .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      opacity: .9;
+    }
+
+    .button-primary {
+      background: var(--sage-dark);
+      color: white;
+    }
+
+    [data-theme="dark"] .button-primary {
+      background: #A8CDB5;
+      color: #121C17;
+    }
+
+    .button-secondary {
+      border-color: var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .hero {
+      padding: 100px 0 90px;
+      background:
+        radial-gradient(
+          ellipse at 90% 20%,
+          rgba(86,129,108,.12),
+          transparent 55%
+        );
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 30px;
+      background: var(--cream);
+      color: var(--sage-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(44px, 5.5vw, 76px);
+      font-weight: 500;
+      letter-spacing: -2.5px;
+      line-height: 1.08;
+      margin-bottom: 24px;
+    }
+
+    .accent {
+      color: var(--sage);
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 560px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dashboard-preview {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .preview-header h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .preview-label {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric {
+      border: 1px solid var(--border);
+      background: var(--background);
+      padding: 17px;
+      border-radius: 14px;
+    }
+
+    .metric span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: clamp(20px, 3vw, 28px);
+      margin-top: 5px;
+      letter-spacing: -.7px;
+    }
+
+    .positive {
+      color: var(--sage-dark);
+    }
+
+    .chart-box {
+      margin-top: 17px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .chart-box h4 {
+      font-size: 13px;
+      margin: 0 0 18px;
+    }
+
+    .chart {
+      height: 130px;
+      display: flex;
+      gap: 15px;
+      align-items: end;
+      justify-content: space-around;
+    }
+
+    .chart-group {
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      gap: 4px;
+      height: 100%;
+      flex: 1;
+    }
+
+    .bar {
+      width: 32%;
+      max-width: 21px;
+      min-width: 8px;
+      border-radius: 5px 5px 0 0;
+      background: var(--sage);
+    }
+
+    .bar.expense {
+      background: var(--gold);
+    }
+
+    .chart-months {
+      display: flex;
+      justify-content: space-around;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    .chart-legend {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .assistant-preview {
+      margin-top: 17px;
+      padding: 15px;
+      background: var(--cream);
+      border-radius: 14px;
+      font-size: 12px;
+    }
+
+    .assistant-preview strong {
+      display: block;
+      color: var(--sage-dark);
+      margin-bottom: 5px;
+    }
+
+    .trust-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+    }
+
+    .trust-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-evenly;
+      gap: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      max-width: 690px;
+      margin: 0 auto 45px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 500;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 27px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      background: var(--cream);
+      color: var(--sage-dark);
+      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      font-size: 23px;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .soft-section {
+      background: var(--cream);
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .stage {
+      text-align: center;
+      padding: 20px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 16px;
+    }
+
+    .stage-number {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: white;
+      font-weight: 700;
+    }
+
+    .stage h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .stage p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .emergency-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .emergency-section h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.2;
+      font-weight: 500;
+    }
+
+    .emergency-section p {
+      color: var(--muted);
+    }
+
+    .emergency-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .check-item {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 14px;
+      align-items: start;
+      font-size: 14px;
+    }
+
+    .check-item:last-child {
+      border-bottom: 0;
+    }
+
+    .check {
+      color: var(--sage-dark);
+      font-weight: 800;
+    }
+
+    .cta {
+      background: #355B49;
+      color: #FFFFFF;
+      text-align: center;
+      border-radius: 28px;
+      padding: 70px 25px;
+    }
+
+    .cta h2 {
+      font-family: Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(32px, 4vw, 50px);
+      line-height: 1.15;
+    }
+
+    .cta p {
+      color: #DCE9DF;
+      max-width: 600px;
+      margin: 0 auto 25px;
+    }
+
+    .cta .button {
+      background: #F5F1E8;
+      color: #355B49;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 40px 0 25px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .footer-description {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media (max-width: 1000px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .emergency-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .hero-copy {
+        max-width: 740px;
+      }
+
+      .dashboard-preview {
+        width: 100%;
+        max-width: 650px;
+      }
+
+      .roadmap-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .section {
+        padding: 60px 0;
+      }
+
+      .feature-grid,
+      .roadmap-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature-card {
+        padding: 18px;
+      }
+
+      .nav-inner {
+        min-height: 72px;
+        gap: 10px;
+      }
+
+      .nav-actions {
+        gap: 6px;
+      }
+
+      .nav-actions .button {
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+
+      .brand-logo {
+        width: 32px;
+        height: 32px;
+      }
+
+      .brand-name {
+        font-size: 24px;
+      }
+
+      .brand-subtitle {
+        font-size: 6px;
+        letter-spacing: 1px;
+      }
+
+      .brand {
+        gap: 7px;
+      }
+
+      .dashboard-preview {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-actions .icon-button {
+        min-width: 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header class="navbar">
+    <div class="container nav-inner">
+
+      <a class="brand" href="index.html"
+         aria-label="Familia home">
+
+        <svg class="brand-logo"
+             viewBox="0 0 50 50"
+             aria-hidden="true">
+
+          <g fill="none"
+             stroke="#56816C"
+             stroke-width="3"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M3 23 L25 4 L47 23"/>
+            <path d="M9 20 V46 H41 V20"/>
+
+          </g>
+
+          <path fill="#56816C"
+                d="M15 28
+                   C15 18 25 22 25 27
+                   C25 22 35 18 35 28
+                   C35 34 25 41 25 41
+                   C25 41 15 34 15 28"/>
+
+        </svg>
+
+        <span>
+          <span class="brand-name">Familia</span>
+          <span class="brand-subtitle">
+            BY SCOLA SOFTWARE
+          </span>
+        </span>
+
+      </a>
+
+      <nav class="nav-links"
+           aria-label="Main navigation">
+
+        <a href="#features"
+           data-en="Features"
+           data-es="Funciones">Features</a>
+
+        <a href="#roadmap"
+           data-en="Financial Roadmap"
+           data-es="Ruta financiera">Financial Roadmap</a>
+
+        <a href="#mission"
+           data-en="Our Mission"
+           data-es="Nuestra misión">Our Mission</a>
+
+      </nav>
+
+      <div class="nav-actions">
+
+        <button class="icon-button"
+                id="languageButton"
+                aria-label="Change language">ES</button>
+
+        <button class="icon-button"
+                id="themeButton"
+                aria-label="Toggle color theme">☾</button>
+
+        <a href="login.html"
+           class="button button-primary"
+           data-en="Sign In"
+           data-es="Ingresar">Sign In</a>
+
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+
+          <span class="eyebrow"
+                data-en="Your family. Your future."
+                data-es="Tu familia. Tu futuro.">
+            Your family. Your future.
+          </span>
+
+          <h1>
+            <span data-en="Financial stability"
+                  data-es="Estabilidad financiera">
+              Financial stability
+            </span>
+            <span class="accent"
+                  data-en="for every family."
+                  data-es="para cada familia.">
+              for every family.
+            </span>
+          </h1>
+
+          <p class="hero-description"
+             data-en="Understand your money, overcome financial challenges, and build a more secure future with your family. Everything you need to manage household finances in one place."
+             data-es="Comprende tu dinero, supera los desafíos financieros y construye un futuro más seguro con tu familia. Todo lo que necesitas para administrar las finanzas de tu hogar en un solo lugar.">
+
+            Understand your money, overcome financial
+            challenges, and build a more secure future
+            with your family. Everything you need to
+            manage household finances in one place.
+
+          </p>
+
+          <div class="hero-actions">
+
+            <a href="login.html?mode=signup"
+               class="button button-primary"
+               data-en="Get Started Free"
+               data-es="Comenzar gratis">
+              Get Started Free
+            </a>
+
+            <a href="#features"
+               class="button button-secondary"
+               data-en="Explore Familia"
+               data-es="Explorar Familia">
+              Explore Familia
+            </a>
+
+          </div>
+
+          <p class="hero-note"
+             data-en="No credit card required · English and Spanish · Manual financial tracking"
+             data-es="Sin tarjeta de crédito · Inglés y español · Registro financiero manual">
+
+            No credit card required · English and Spanish
+            · Manual financial tracking
+
+          </p>
+
+        </div>
+
+        <!-- ILLUSTRATIVE DASHBOARD -->
+
+        <div class="dashboard-preview">
+
+          <div class="preview-header">
+
+            <div>
+              <h3 data-en="Your Household"
+                  data-es="Tu hogar">
+                Your Household
+              </h3>
+
+              <span class="preview-label"
+                    data-en="Illustrative dashboard"
+                    data-es="Panel de ejemplo">
+                Illustrative dashboard
+              </span>
+            </div>
+
+            <span class="eyebrow"
+                  style="margin:0"
+                  data-en="Example"
+                  data-es="Ejemplo">Example</span>
+
+          </div>
+
+          <div class="metric-grid">
+
+            <div class="metric">
+              <span data-en="Monthly Income"
+                    data-es="Ingresos mensuales">
+                Monthly Income
+              </span>
+              <strong>$6,850</strong>
+            </div>
+
+            <div class="metric">
+              <span data-en="Monthly Expenses"
+                    data-es="Gastos mensuales">
+                Monthly Expenses
+              </span>
+              <strong>$4,620</strong>
+            </div>
+
+            <div class="metric">
+              <span data-en="Total Savings"
+                    data-es="Ahorros totales">
+                Total Savings
+              </span>
+              <strong>$8,450</strong>
+            </div>
+
+            <div class="metric">
+              <span data-en="Income Less Expenses"
+                    data-es="Ingresos menos gastos">
+                Income Less Expenses
+              </span>
+              <strong class="positive">$2,230</strong>
+            </div>
+
+          </div>
+
+          <div class="chart-box">
+
+            <h4 data-en="Income & Expenses"
+                data-es="Ingresos y gastos">
+              Income & Expenses
+            </h4>
+
+            <div class="chart" aria-hidden="true">
+
+              <div class="chart-group">
+                <div class="bar" style="height:65%"></div>
+                <div class="bar expense" style="height:52%"></div>
+              </div>
+
+              <div class="chart-group">
+                <div class="bar" style="height:72%"></div>
+                <div class="bar expense" style="height:55%"></div>
+              </div>
+
+              <div class="chart-group">
+                <div class="bar" style="height:69%"></div>
+                <div class="bar expense" style="height:57%"></div>
+              </div>
+
+              <div class="chart-group">
+                <div class="bar" style="height:83%"></div>
+                <div class="bar expense" style="height:62%"></div>
+              </div>
+
+              <div class="chart-group">
+                <div class="bar" style="height:87%"></div>
+                <div class="bar expense" style="height:60%"></div>
+              </div>
+
+              <div class="chart-group">
+                <div class="bar" style="height:96%"></div>
+                <div class="bar expense" style="height:65%"></div>
+              </div>
+
+            </div>
+
+            <div class="chart-months">
+              <span data-en="Jan" data-es="Ene">Jan</span>
+              <span>Feb</span>
+              <span>Mar</span>
+              <span data-en="Apr" data-es="Abr">Apr</span>
+              <span>May</span>
+              <span>Jun</span>
+            </div>
+
+            <div class="chart-legend">
+
+              <span>
+                <i class="legend-dot"
+                   style="background:#56816C"></i>
+                <span data-en="Income"
+                      data-es="Ingresos">Income</span>
+              </span>
+
+              <span>
+                <i class="legend-dot"
+                   style="background:#D4AD68"></i>
+                <span data-en="Expenses"
+                      data-es="Gastos">Expenses</span>
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="assistant-preview">
+
+            <strong>✦ Familia Smart Assistant</strong>
+
+            <span
+              data-en="Review your available monthly surplus and consider building your emergency savings after covering all required obligations."
+              data-es="Revisa tu excedente mensual y considera aumentar tus ahorros de emergencia después de cubrir todas las obligaciones.">
+
+              Review your available monthly surplus and
+              consider building your emergency savings
+              after covering all required obligations.
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRODUCT VALUES -->
+
+    <section class="trust-strip">
+      <div class="container trust-grid">
+
+        <span data-en="✓ Built for families"
+              data-es="✓ Diseñado para familias">
+          ✓ Built for families
+        </span>
+
+        <span data-en="✓ No bank connection required"
+              data-es="✓ Sin conexión bancaria">
+          ✓ No bank connection required
+        </span>
+
+        <span data-en="✓ English & Spanish"
+              data-es="✓ Inglés y español">
+          ✓ English & Spanish
+        </span>
+
+        <span data-en="✓ No paid AI required"
+              data-es="✓ Sin IA de pago">
+          ✓ No paid AI required
+        </span>
+
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="section" id="features">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow"
+                data-en="One platform"
+                data-es="Una plataforma">
+            One platform
+          </span>
+
+          <h2 data-en="Everything your household needs."
+              data-es="Todo lo que tu hogar necesita.">
+            Everything your household needs.
+          </h2>
+
+          <p data-en="From everyday expenses to long-term financial goals, Familia brings your financial life together."
+             data-es="Desde los gastos diarios hasta las metas financieras a largo plazo, Familia reúne tu vida financiera.">
+            From everyday expenses to long-term financial
+            goals, Familia brings your financial life together.
+          </p>
+
+        </div>
+
+        <div class="feature-grid"
+             id="featureGrid"></div>
+
+      </div>
+    </section>
+
+    <!-- FINANCIAL ROADMAP -->
+
+    <section class="section soft-section"
+             id="roadmap">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow"
+                data-en="Your financial journey"
+                data-es="Tu camino financiero">
+            Your financial journey
+          </span>
+
+          <h2 data-en="Every family starts somewhere."
+              data-es="Cada familia comienza en algún lugar.">
+            Every family starts somewhere.
+          </h2>
+
+          <p data-en="A financial roadmap designed to help you take the next realistic step, wherever you are today."
+             data-es="Una ruta financiera diseñada para ayudarte a dar el siguiente paso realista, dondequiera que estés hoy.">
+            A financial roadmap designed to help you take
+            the next realistic step, wherever you are today.
+          </p>
+
+        </div>
+
+        <div class="roadmap-grid"
+             id="roadmapGrid"></div>
+
+      </div>
+
+    </section>
+
+    <!-- EMERGENCY MODE -->
+
+    <section class="section">
+
+      <div class="container emergency-section">
+
+        <div>
+
+          <span class="eyebrow"
+                data-en="Familia Emergency Mode"
+                data-es="Modo de emergencia Familia">
+            Familia Emergency Mode
+          </span>
+
+          <h2 data-en="Life doesn't always go according to plan."
+              data-es="La vida no siempre sale según lo planeado.">
+            Life doesn't always go according to plan.
+          </h2>
+
+          <p data-en="Unexpected expenses, job loss and financial hardship can affect any household. Familia helps you understand what changed and explore a realistic recovery plan."
+             data-es="Los gastos inesperados, la pérdida de empleo y las dificultades financieras pueden afectar a cualquier hogar. Familia te ayuda a comprender los cambios y explorar un plan de recuperación.">
+            Unexpected expenses, job loss and financial
+            hardship can affect any household. Familia
+            helps you understand what changed and explore
+            a realistic recovery plan.
+          </p>
+
+          <p data-en="Sometimes the problem is not spending too much, but simply not having enough income. Familia helps you recognize the difference."
+             data-es="A veces el problema no es gastar demasiado, sino no tener suficientes ingresos. Familia te ayuda a reconocer la diferencia.">
+            Sometimes the problem is not spending too much,
+            but simply not having enough income. Familia
+            helps you recognize the difference.
+          </p>
+
+        </div>
+
+        <div class="emergency-card">
+
+          <h3 data-en="Your recovery plan"
+              data-es="Tu plan de recuperación">
+            Your recovery plan
+          </h3>
+
+          <div class="check-item">
+            <span class="check">✓</span>
+            <span data-en="Identify essential household needs."
+                  data-es="Identifica las necesidades esenciales del hogar.">
+              Identify essential household needs.
+            </span>
+          </div>
+
+          <div class="check-item">
+            <span class="check">✓</span>
+            <span data-en="Understand income and expense shortfalls."
+                  data-es="Comprende los déficits de ingresos y gastos.">
+              Understand income and expense shortfalls.
+            </span>
+          </div>
+
+          <div class="check-item">
+            <span class="check">✓</span>
+            <span data-en="Explore community assistance and hardship resources."
+                  data-es="Explora recursos comunitarios y programas de asistencia.">
+              Explore community assistance and hardship resources.
+            </span>
+          </div>
+
+          <div class="check-item">
+            <span class="check">✓</span>
+            <span data-en="Build a recovery budget without changing your existing records."
+                  data-es="Crea un presupuesto de recuperación sin cambiar tus registros existentes.">
+              Build a recovery budget without changing
+              your existing records.
+            </span>
+          </div>
+
+          <div class="check-item">
+            <span class="check">✓</span>
+            <span data-en="Explore opportunities to increase household income."
+                  data-es="Explora oportunidades para aumentar los ingresos familiares.">
+              Explore opportunities to increase household income.
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MISSION -->
+
+    <section class="section soft-section"
+             id="mission">
+
+      <div class="container">
+
+        <div class="section-heading"
+             style="margin-bottom:0">
+
+          <span class="eyebrow"
+                data-en="Our mission"
+                data-es="Nuestra misión">
+            Our mission
+          </span>
+
+          <h2 data-en="Financial knowledge should be accessible to everyone."
+              data-es="El conocimiento financiero debe estar al alcance de todos.">
+            Financial knowledge should be accessible
+            to everyone.
+          </h2>
+
+          <p data-en="Familia was created to help families understand their finances, build healthier financial habits, overcome hardship and work toward a more stable future."
+             data-es="Familia fue creada para ayudar a las familias a comprender sus finanzas, desarrollar hábitos financieros saludables, superar dificultades y construir un futuro más estable.">
+            Familia was created to help families understand
+            their finances, build healthier financial habits,
+            overcome hardship and work toward a more
+            stable future.
+          </p>
+
+          <p data-en="A product of Scola Software."
+             data-es="Un producto de Scola Software.">
+            A product of Scola Software.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="section">
+
+      <div class="container">
+
+        <div class="cta">
+
+          <h2 data-en="Your family's future starts here."
+              data-es="El futuro de tu familia comienza aquí.">
+            Your family's future starts here.
+          </h2>
+
+          <p data-en="Take the first step toward understanding your finances and building a more secure tomorrow."
+             data-es="Da el primer paso para comprender tus finanzas y construir un mañana más seguro.">
+            Take the first step toward understanding your
+            finances and building a more secure tomorrow.
+          </p>
+
+          <a href="login.html?mode=signup"
+             class="button"
+             data-en="Create Your Free Account"
+             data-es="Crea tu cuenta gratis">
+            Create Your Free Account
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container">
+
+      <div class="footer-inner">
+
+        <div>
+
+          <div class="brand-name">Familia</div>
+
+          <div class="brand-subtitle">
+            BY SCOLA SOFTWARE
+          </div>
+
+          <p class="footer-description"
+             data-en="Financial stability for every family."
+             data-es="Estabilidad financiera para cada familia.">
+            Financial stability for every family.
+          </p>
+
+        </div>
+
+        <div>
+
+          <a href="#features"
+             data-en="Features"
+             data-es="Funciones">Features</a>
+
+          <br>
+
+          <a href="#roadmap"
+             data-en="Financial Roadmap"
+             data-es="Ruta financiera">
+            Financial Roadmap
+          </a>
+
+          <br>
+
+          <a href="#mission"
+             data-en="Our Mission"
+             data-es="Nuestra misión">
+            Our Mission
+          </a>
+
+        </div>
+
+        <div>
+
+          <a href="login.html"
+             data-en="Sign In"
+             data-es="Ingresar">Sign In</a>
+
+          <br>
+
+          <a href="login.html?mode=signup"
+             data-en="Create Account"
+             data-es="Crear cuenta">
+            Create Account
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <p>
+          © <span id="copyrightYear"></span>
+          Scola Software.
+          <span data-en="All rights reserved."
+                data-es="Todos los derechos reservados.">
+            All rights reserved.
+          </span>
+        </p>
+
+        <p
+          data-en="Familia provides financial tracking, educational information and planning tools. It does not provide banking, lending, tax, legal or professional investment advisory services. Financial projections are estimates, not guarantees."
+          data-es="Familia ofrece herramientas de seguimiento financiero, educación y planificación. No ofrece servicios bancarios, préstamos, asesoría fiscal, legal ni de inversiones. Las proyecciones financieras son estimaciones, no garantías.">
+
+          Familia provides financial tracking, educational
+          information and planning tools. It does not provide
+          banking, lending, tax, legal or professional
+          investment advisory services. Financial
+          projections are estimates, not guarantees.
+
+        </p>
+
+        <p data-en="Version 1.0 Ultimate"
+           data-es="Versión 1.0 Ultimate">
+          Version 1.0 Ultimate
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- LANGUAGE AND THEME -->
+
+  <script>
+
+    const features = [
+
+      [
+        "▤",
+        "Income & Expenses",
+        "Ingresos y gastos",
+        "Track salaries, side hustles, purchases and everyday transactions.",
+        "Registra salarios, ingresos adicionales, compras y transacciones diarias."
+      ],
+
+      [
+        "◫",
+        "Smart Budgeting",
+        "Presupuestos inteligentes",
+        "Create weekly, monthly and annual budgets that reflect your real needs.",
+        "Crea presupuestos semanales, mensuales y anuales según tus necesidades."
+      ],
+
+      [
+        "♧",
+        "Family Management",
+        "Administración familiar",
+        "Organize family profiles, allowances, activities and shared responsibilities.",
+        "Organiza perfiles familiares, mesadas, actividades y responsabilidades."
+      ],
+
+      [
+        "▱",
+        "Debt Management",
+        "Administración de deudas",
+        "Track balances and compare snowball, avalanche and custom repayment plans.",
+        "Registra saldos y compara estrategias de bola de nieve, avalancha y planes personalizados."
+      ],
+
+      [
+        "◎",
+        "Savings Goals",
+        "Metas de ahorro",
+        "Plan for emergencies, education, vacations, retirement and major purchases.",
+        "Planifica emergencias, educación, vacaciones, jubilación y compras importantes."
+      ],
+
+      [
+        "↗",
+        "Net Worth & Wealth",
+        "Patrimonio y crecimiento",
+        "Understand your assets, liabilities and long-term financial projections.",
+        "Comprende tus activos, pasivos y proyecciones financieras a largo plazo."
+      ],
+
+      [
+        "✦",
+        "Smart Assistant",
+        "Asistente inteligente",
+        "Receive rule-based recommendations with explanations and approval controls.",
+        "Recibe recomendaciones basadas en reglas, con explicaciones y controles de aprobación."
+      ],
+
+      [
+        "♡",
+        "Emergency Mode",
+        "Modo de emergencia",
+        "Explore realistic recovery plans when your household experiences financial hardship.",
+        "Explora planes de recuperación realistas cuando tu hogar enfrenta dificultades financieras."
+      ],
+
+      [
+        "≋",
+        "Financial Simulators",
+        "Simuladores financieros",
+        "Explore how job changes, vehicle purchases and housing costs may affect your finances.",
+        "Explora cómo los cambios de empleo, compras de vehículos y costos de vivienda afectan tus finanzas."
+      ],
+
+      [
+        "▦",
+        "Financial Calendar",
+        "Calendario financiero",
+        "Organize upcoming bills, paydays, family activities and important deadlines.",
+        "Organiza facturas, días de pago, actividades familiares y fechas importantes."
+      ],
+
+      [
+        "◈",
+        "Shopping & Paychecks",
+        "Compras y cheques de pago",
+        "Plan upcoming purchases and allocate your expected take-home income.",
+        "Planifica próximas compras y asigna tus ingresos netos esperados."
+      ],
+
+      [
+        "▣",
+        "Subscriptions",
+        "Suscripciones",
+        "Understand recurring payments and identify subscriptions worth reviewing.",
+        "Comprende tus pagos recurrentes e identifica suscripciones que conviene revisar."
+      ],
+
+      [
+        "↑",
+        "Career & Side Hustles",
+        "Carrera e ingresos adicionales",
+        "Build career goals and track the profitability of additional income opportunities.",
+        "Crea metas profesionales y registra la rentabilidad de oportunidades de ingresos adicionales."
+      ],
+
+      [
+        "▥",
+        "Financial Academy",
+        "Academia financiera",
+        "Learn financial concepts through bilingual lessons and practical activities.",
+        "Aprende conceptos financieros mediante lecciones bilingües y actividades prácticas."
+      ],
+
+      [
+        "⊕",
+        "Community Resources",
+        "Recursos comunitarios",
+        "Explore assistance directories and organize your application progress.",
+        "Explora directorios de asistencia y organiza el progreso de tus solicitudes."
+      ],
+
+      [
+        "▧",
+        "Financial Reports",
+        "Informes financieros",
+        "Review financial trends, household progress and historical records.",
+        "Revisa tendencias financieras, progreso familiar y registros históricos."
+      ],
+
+      [
+        "☆",
+        "Financial Milestones",
+        "Logros financieros",
+        "Celebrate savings goals, debt repayment and progress along your financial journey.",
+        "Celebra metas de ahorro, pagos de deudas y avances en tu camino financiero."
+      ],
+
+      [
+        "⚙",
+        "Personalized Experience",
+        "Experiencia personalizada",
+        "Choose your language, appearance and preferred level of financial detail.",
+        "Elige tu idioma, apariencia y nivel de detalle financiero preferido."
+      ]
+
+    ];
+
+    const stages = [
+
+      [
+        "Awareness",
+        "Conciencia",
+        "Understand where you stand.",
+        "Comprende tu situación actual."
+      ],
+
+      [
+        "Survival",
+        "Supervivencia",
+        "Protect essential needs.",
+        "Protege tus necesidades esenciales."
+      ],
+
+      [
+        "Recovery",
+        "Recuperación",
+        "Address financial challenges.",
+        "Supera los desafíos financieros."
+      ],
+
+      [
+        "Stability",
+        "Estabilidad",
+        "Build sustainable habits.",
+        "Desarrolla hábitos sostenibles."
+      ],
+
+      [
+        "Growth",
+        "Crecimiento",
+        "Expand future opportunities.",
+        "Amplía tus oportunidades futuras."
+      ],
+
+      [
+        "Independence Planning",
+        "Planificación de independencia",
+        "Work toward lasting security.",
+        "Trabaja hacia una seguridad duradera."
+      ]
+
+    ];
+
+    function readPreference(key, fallback) {
+      try {
+        return localStorage.getItem(key) || fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function savePreference(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // Continue when storage is unavailable.
+      }
+    }
+
+    let language = readPreference(
+      "familia-language", "en"
+    );
+
+    if (!["en", "es"].includes(language)) {
+      language = "en";
+    }
+
+    const preferredTheme =
+      window.matchMedia("(prefers-color-scheme: dark)")
+        .matches ? "dark" : "light";
+
+    let theme = readPreference(
+      "familia-theme", preferredTheme
+    );
+
+    if (!["light", "dark"].includes(theme)) {
+      theme = preferredTheme;
+    }
+
+    function renderFeatures() {
+
+      const grid = document.getElementById("featureGrid");
+
+      grid.innerHTML = "";
+
+      features.forEach(feature => {
+
+        const card = document.createElement("article");
+        card.className = "feature-card";
+
+        const icon = document.createElement("div");
+        icon.className = "feature-icon";
+        icon.textContent = feature[0];
+        icon.setAttribute("aria-hidden", "true");
+
+        const title = document.createElement("h3");
+
+        title.textContent =
+          language === "es" ? feature[2] : feature[1];
+
+        const description = document.createElement("p");
+
+        description.textContent =
+          language === "es" ? feature[4] : feature[3];
+
+        card.append(icon, title, description);
+        grid.appendChild(card);
+
+      });
+
+    }
+
+    function renderRoadmap() {
+
+      const grid = document.getElementById("roadmapGrid");
+
+      grid.innerHTML = "";
+
+      stages.forEach((stage, index) => {
+
+        const card = document.createElement("article");
+        card.className = "stage";
+
+        const number = document.createElement("div");
+        number.className = "stage-number";
+        number.textContent = index + 1;
+
+        const title = document.createElement("h3");
+
+        title.textContent =
+          language === "es" ? stage[1] : stage[0];
+
+        const description = document.createElement("p");
+
+        description.textContent =
+          language === "es" ? stage[3] : stage[2];
+
+        card.append(number, title, description);
+        grid.appendChild(card);
+
+      });
+
+    }
+
+    function applyLanguage() {
+
+      document.documentElement.lang = language;
+
+      document.querySelectorAll("[data-en][data-es]")
+        .forEach(element => {
+
+          element.textContent =
+            element.dataset[language];
+
+        });
+
+      const languageButton =
+        document.getElementById("languageButton");
+
+      languageButton.textContent =
+        language === "en" ? "ES" : "EN";
+
+      languageButton.setAttribute(
+        "aria-label",
+        language === "en"
+          ? "Switch to Spanish"
+          : "Cambiar a inglés"
+      );
+
+      document.title =
+        language === "en"
+          ? "Familia — Financial Stability for Every Family"
+          : "Familia — Estabilidad financiera para cada familia";
+
+      renderFeatures();
+      renderRoadmap();
+
+      savePreference("familia-language", language);
+
+    }
+
+    function applyTheme() {
+
+      document.documentElement.dataset.theme = theme;
+
+      const themeButton =
+        document.getElementById("themeButton");
+
+      themeButton.textContent =
+        theme === "dark" ? "☀" : "☾";
+
+      themeButton.setAttribute(
+        "aria-pressed",
+        String(theme === "dark")
+      );
+
+      savePreference("familia-theme", theme);
+
+    }
+
+    document.getElementById("languageButton")
+      .addEventListener("click", () => {
+
+        language = language === "en" ? "es" : "en";
+
+        applyLanguage();
+
+      });
+
+    document.getElementById("themeButton")
+      .addEventListener("click", () => {
+
+        theme = theme === "light" ? "dark" : "light";
+
+        applyTheme();
+
+      });
+
+    document.getElementById("copyrightYear")
+      .textContent = new Date().getFullYear();
+
+    applyLanguage();
+    applyTheme();
+
+  </script>
+
+</body>
+</html>
+index.html
