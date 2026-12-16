@@ -1,0 +1,1524 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#56816C">
+
+  <title>Familia — Welcome</title>
+
+  <style>
+
+    :root {
+      --sage: #56816C;
+      --green: #355B49;
+      --gold: #D4AD68;
+      --cream: #F5F1E8;
+      --background: #FCFBF8;
+      --surface: #FFFFFF;
+      --text: #24382D;
+      --muted: #64746B;
+      --border: #DFE6DF;
+      --danger: #B94040;
+    }
+
+    [data-theme="dark"] {
+      --green: #A8CDB5;
+      --cream: #223329;
+      --background: #121C17;
+      --surface: #1D2A22;
+      --text: #F1F4EF;
+      --muted: #B0BDB3;
+      --border: #34463B;
+      --danger: #FFAAAA;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    .welcome-panel {
+      background: #355B49;
+      color: white;
+      padding: 65px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-panel::before {
+      content: "";
+      position: absolute;
+      height: 500px;
+      width: 500px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50%;
+      right: -250px;
+      top: -150px;
+      pointer-events: none;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+    }
+
+    .brand-name {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .brand-subtitle {
+      display: block;
+      font-size: 8px;
+      letter-spacing: 2px;
+      margin-top: 7px;
+    }
+
+    .welcome-content {
+      max-width: 540px;
+      padding: 60px 0;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: #D4AD68;
+    }
+
+    .welcome-content h1 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(38px, 5vw, 68px);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin: 22px 0;
+    }
+
+    .welcome-content p {
+      color: #DCE9DF;
+      font-size: 17px;
+    }
+
+    .benefits {
+      display: grid;
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .benefit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .benefit-icon {
+      display: grid;
+      place-items: center;
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      color: #D4AD68;
+      flex-shrink: 0;
+    }
+
+    .welcome-footer {
+      color: #DCE9DF;
+      font-size: 12px;
+    }
+
+    .auth-panel {
+      display: flex;
+      flex-direction: column;
+      padding: 30px 45px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .preferences {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-button {
+      min-width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .auth-center {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 40px 0;
+    }
+
+    .auth-card {
+      width: min(100%, 420px);
+    }
+
+    .auth-card h2 {
+      font-family: Georgia, serif;
+      font-size: 38px;
+      font-weight: 400;
+      letter-spacing: -.8px;
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 30px;
+    }
+
+    .tabs {
+      display: flex;
+      padding: 5px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .tab.active {
+      background: var(--surface);
+      color: var(--green);
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    input::placeholder {
+      color: var(--muted);
+      opacity: .7;
+    }
+
+    input:focus {
+      border-color: var(--sage);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 75px;
+    }
+
+    .show-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      color: var(--green);
+      font-size: 12px;
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    .text-button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .submit-button {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-weight: 700;
+      background: #355B49;
+      color: white;
+    }
+
+    [data-theme="dark"] .submit-button {
+      background: #A8CDB5;
+      color: #121C17;
+    }
+
+    .submit-button:not(:disabled):hover {
+      opacity: .9;
+    }
+
+    .secondary-button {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface);
+      color: var(--text);
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .message {
+      padding: 13px 15px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--cream);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .message.error {
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .message.success {
+      color: var(--green);
+    }
+
+    .helper-text {
+      color: var(--muted);
+      font-size: 11px;
+      margin: 7px 0 0;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 25px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .form-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 24px;
+    }
+
+    .bottom-note {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .mobile-brand {
+      display: none;
+      color: var(--green);
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 900px) {
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-panel {
+        display: none;
+      }
+
+      .mobile-brand {
+        display: block;
+      }
+
+      .auth-panel {
+        padding: 22px;
+        min-height: 100vh;
+      }
+
+      .auth-center {
+        padding: 40px 0;
+      }
+
+    }
+
+    @media (max-width: 380px) {
+
+      .auth-panel {
+        padding: 16px;
+      }
+
+      .auth-card h2 {
+        font-size: 32px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="layout">
+
+    <!-- LEFT WELCOME PANEL -->
+
+    <aside class="welcome-panel">
+
+      <a class="brand" href="index.html">
+
+        <svg class="brand-logo"
+             viewBox="0 0 50 50"
+             aria-hidden="true">
+
+          <g fill="none"
+             stroke="#FFFFFF"
+             stroke-width="3"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M3 23 L25 4 L47 23"/>
+            <path d="M9 20 V46 H41 V20"/>
+
+          </g>
+
+          <path fill="#D4AD68"
+                d="M15 28
+                   C15 18 25 22 25 27
+                   C25 22 35 18 35 28
+                   C35 34 25 41 25 41
+                   C25 41 15 34 15 28"/>
+
+        </svg>
+
+        <span>
+
+          <span class="brand-name">Familia</span>
+
+          <span class="brand-subtitle">
+            BY SCOLA SOFTWARE
+          </span>
+
+        </span>
+
+      </a>
+
+      <div class="welcome-content">
+
+        <span class="eyebrow"
+              data-en="Your family. Your future."
+              data-es="Tu familia. Tu futuro.">
+          Your family. Your future.
+        </span>
+
+        <h1
+          data-en="Financial stability for every family."
+          data-es="Estabilidad financiera para cada familia.">
+
+          Financial stability for every family.
+
+        </h1>
+
+        <p
+          data-en="A more organized financial life begins with understanding where you are and where you want to go."
+          data-es="Una vida financiera más organizada comienza al comprender dónde estás y hacia dónde quieres ir.">
+
+          A more organized financial life begins
+          with understanding where you are and
+          where you want to go.
+
+        </p>
+
+        <div class="benefits">
+
+          <div class="benefit">
+
+            <span class="benefit-icon">✓</span>
+
+            <span
+              data-en="Manage your household finances in one place."
+              data-es="Administra las finanzas de tu hogar en un solo lugar.">
+
+              Manage your household finances in one place.
+
+            </span>
+
+          </div>
+
+          <div class="benefit">
+
+            <span class="benefit-icon">✓</span>
+
+            <span
+              data-en="Build realistic budgets and savings goals."
+              data-es="Crea presupuestos realistas y metas de ahorro.">
+
+              Build realistic budgets and savings goals.
+
+            </span>
+
+          </div>
+
+          <div class="benefit">
+
+            <span class="benefit-icon">✓</span>
+
+            <span
+              data-en="Navigate financial challenges with practical tools."
+              data-es="Supera desafíos financieros con herramientas prácticas.">
+
+              Navigate financial challenges
+              with practical tools.
+
+            </span>
+
+          </div>
+
+          <div class="benefit">
+
+            <span class="benefit-icon">✓</span>
+
+            <span
+              data-en="Learn and grow together as a family."
+              data-es="Aprendan y crezcan juntos como familia.">
+
+              Learn and grow together as a family.
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="welcome-footer">
+
+        © <span class="copyright-year"></span>
+        Scola Software · V1.0 Ultimate
+
+      </div>
+
+    </aside>
+
+    <!-- RIGHT AUTHENTICATION PANEL -->
+
+    <main class="auth-panel">
+
+      <div class="top-bar">
+
+        <a href="index.html"
+           class="back-link"
+           data-en="← Back to home"
+           data-es="← Volver al inicio">
+
+          ← Back to home
+
+        </a>
+
+        <div class="preferences">
+
+          <button type="button"
+                  class="icon-button"
+                  id="languageButton"
+                  aria-label="Change language">
+
+            ES
+
+          </button>
+
+          <button type="button"
+                  class="icon-button"
+                  id="themeButton"
+                  aria-label="Toggle theme">
+
+            ☾
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="auth-center">
+
+        <div class="auth-card">
+
+          <div class="mobile-brand">
+
+            <span class="brand-name">Familia</span>
+
+            <span class="brand-subtitle">
+              BY SCOLA SOFTWARE
+            </span>
+
+          </div>
+
+          <h2 id="authTitle">
+
+            Welcome back
+
+          </h2>
+
+          <p class="subtitle" id="authSubtitle">
+
+            Sign in to your Familia account.
+
+          </p>
+
+          <div class="tabs" id="authTabs">
+
+            <button type="button"
+                    class="tab active"
+                    id="signinTab"
+                    data-en="Sign In"
+                    data-es="Ingresar">
+
+              Sign In
+
+            </button>
+
+            <button type="button"
+                    class="tab"
+                    id="signupTab"
+                    data-en="Create Account"
+                    data-es="Crear cuenta">
+
+              Create Account
+
+            </button>
+
+          </div>
+
+          <div id="authMessage"
+               class="message"
+               role="status"
+               aria-live="polite"
+               hidden>
+          </div>
+
+          <!-- SIGN IN -->
+
+          <form id="signinForm">
+
+            <div class="form-group">
+
+              <label for="signinEmail"
+                     data-en="Email address"
+                     data-es="Correo electrónico">
+
+                Email address
+
+              </label>
+
+              <input type="email"
+                     id="signinEmail"
+                     name="email"
+                     autocomplete="email"
+                     placeholder="you@example.com"
+                     required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="signinPassword"
+                     data-en="Password"
+                     data-es="Contraseña">
+
+                Password
+
+              </label>
+
+              <div class="password-wrapper">
+
+                <input type="password"
+                       id="signinPassword"
+                       name="password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="button"
+                        class="show-password"
+                        data-password-target="signinPassword"
+                        data-en="Show"
+                        data-es="Mostrar">
+
+                  Show
+
+                </button>
+
+              </div>
+
+            </div>
+
+            <div class="form-options">
+
+              <button type="button"
+                      class="text-button"
+                      id="forgotPasswordButton"
+                      data-en="Forgot password?"
+                      data-es="¿Olvidaste tu contraseña?">
+
+                Forgot password?
+
+              </button>
+
+            </div>
+
+            <button type="submit"
+                    class="submit-button"
+                    id="signinButton"
+                    data-auth-submit
+                    data-en="Sign In"
+                    data-es="Ingresar"
+                    disabled>
+
+              Sign In
+
+            </button>
+
+          </form>
+
+          <!-- ACCOUNT CREATION -->
+
+          <form id="signupForm" hidden>
+
+            <div class="form-group">
+
+              <label for="signupName"
+                     data-en="Full name"
+                     data-es="Nombre completo">
+
+                Full name
+
+              </label>
+
+              <input type="text"
+                     id="signupName"
+                     name="full_name"
+                     autocomplete="name"
+                     maxlength="120"
+                     required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="signupEmail"
+                     data-en="Email address"
+                     data-es="Correo electrónico">
+
+                Email address
+
+              </label>
+
+              <input type="email"
+                     id="signupEmail"
+                     name="email"
+                     autocomplete="email"
+                     placeholder="you@example.com"
+                     required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="signupPassword"
+                     data-en="Password"
+                     data-es="Contraseña">
+
+                Password
+
+              </label>
+
+              <div class="password-wrapper">
+
+                <input type="password"
+                       id="signupPassword"
+                       name="password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+
+                <button type="button"
+                        class="show-password"
+                        data-password-target="signupPassword"
+                        data-en="Show"
+                        data-es="Mostrar">
+
+                  Show
+
+                </button>
+
+              </div>
+
+              <p class="helper-text"
+                 data-en="Use at least 8 characters."
+                 data-es="Utiliza al menos 8 caracteres.">
+
+                Use at least 8 characters.
+
+              </p>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="signupConfirmPassword"
+                     data-en="Confirm password"
+                     data-es="Confirmar contraseña">
+
+                Confirm password
+
+              </label>
+
+              <input type="password"
+                     id="signupConfirmPassword"
+                     name="confirm_password"
+                     autocomplete="new-password"
+                     minlength="8"
+                     required>
+
+            </div>
+
+            <button type="submit"
+                    class="submit-button"
+                    id="signupButton"
+                    data-auth-submit
+                    data-en="Create Free Account"
+                    data-es="Crear cuenta gratis"
+                    disabled>
+
+              Create Free Account
+
+            </button>
+
+          </form>
+
+          <!-- PASSWORD RESET REQUEST -->
+
+          <form id="forgotPasswordForm" hidden>
+
+            <div class="form-group">
+
+              <label for="resetEmail"
+                     data-en="Email address"
+                     data-es="Correo electrónico">
+
+                Email address
+
+              </label>
+
+              <input type="email"
+                     id="resetEmail"
+                     name="email"
+                     autocomplete="email"
+                     required>
+
+            </div>
+
+            <button type="submit"
+                    class="submit-button"
+                    id="resetEmailButton"
+                    data-auth-submit
+                    data-en="Send Reset Link"
+                    data-es="Enviar enlace"
+                    disabled>
+
+              Send Reset Link
+
+            </button>
+
+            <button type="button"
+                    class="secondary-button"
+                    data-auth-mode="signin"
+                    data-en="Back to Sign In"
+                    data-es="Volver a ingresar">
+
+              Back to Sign In
+
+            </button>
+
+          </form>
+
+          <!-- UPDATE PASSWORD -->
+
+          <form id="resetPasswordForm" hidden>
+
+            <div class="form-group">
+
+              <label for="newPassword"
+                     data-en="New password"
+                     data-es="Nueva contraseña">
+
+                New password
+
+              </label>
+
+              <input type="password"
+                     id="newPassword"
+                     name="password"
+                     autocomplete="new-password"
+                     minlength="8"
+                     required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="confirmNewPassword"
+                     data-en="Confirm new password"
+                     data-es="Confirmar nueva contraseña">
+
+                Confirm new password
+
+              </label>
+
+              <input type="password"
+                     id="confirmNewPassword"
+                     name="confirm_password"
+                     autocomplete="new-password"
+                     minlength="8"
+                     required>
+
+            </div>
+
+            <button type="submit"
+                    class="submit-button"
+                    id="updatePasswordButton"
+                    data-auth-submit
+                    data-en="Update Password"
+                    data-es="Actualizar contraseña"
+                    disabled>
+
+              Update Password
+
+            </button>
+
+          </form>
+
+          <!-- RESEND CONFIRMATION EMAIL -->
+
+          <div id="resendSection" hidden>
+
+            <div class="divider"
+                 data-en="Email verification"
+                 data-es="Verificación de correo">
+
+              Email verification
+
+            </div>
+
+            <button type="button"
+                    class="secondary-button"
+                    id="resendConfirmationButton"
+                    data-en="Resend Confirmation Email"
+                    data-es="Reenviar correo de confirmación">
+
+              Resend Confirmation Email
+
+            </button>
+
+          </div>
+
+          <div class="form-footer"
+               id="authFooter">
+
+            <span
+              data-en="No credit card required. No bank connection required."
+              data-es="Sin tarjeta de crédito. Sin conexión bancaria.">
+
+              No credit card required.
+              No bank connection required.
+
+            </span>
+
+          </div>
+
+          <p id="connectionStatus"
+             class="helper-text"
+             role="status"
+             style="text-align:center"
+             data-en="Authentication setup pending."
+             data-es="Configuración de autenticación pendiente.">
+
+            Authentication setup pending.
+
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="bottom-note">
+
+        <p
+          data-en="Familia provides financial organization, education and planning tools. It is not a bank or financial advisory service."
+          data-es="Familia ofrece herramientas de organización financiera, educación y planificación. No es un banco ni un servicio de asesoría financiera.">
+
+          Familia provides financial organization,
+          education and planning tools.
+          It is not a bank or financial advisory service.
+
+        </p>
+
+        <p>
+
+          © <span class="copyright-year"></span>
+          Scola Software
+
+        </p>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- PAGE INTERFACE -->
+
+  <script>
+
+    (function () {
+
+      "use strict";
+
+      function readPreference(key, fallback) {
+
+        try {
+          return localStorage.getItem(key) || fallback;
+        } catch {
+          return fallback;
+        }
+
+      }
+
+      function savePreference(key, value) {
+
+        try {
+          localStorage.setItem(key, value);
+        } catch {
+          // Continue without browser storage.
+        }
+
+      }
+
+      let language = readPreference(
+        "familia-language", "en"
+      );
+
+      if (!["en", "es"].includes(language)) {
+        language = "en";
+      }
+
+      let theme = readPreference(
+        "familia-theme", "system"
+      );
+
+      if (!["light", "dark", "system"].includes(theme)) {
+        theme = "system";
+      }
+
+      let mode = "signin";
+
+      const copy = {
+
+        signin: {
+          en: [
+            "Welcome back",
+            "Sign in to your Familia account."
+          ],
+          es: [
+            "Bienvenido de nuevo",
+            "Ingresa a tu cuenta de Familia."
+          ]
+        },
+
+        signup: {
+          en: [
+            "Start your journey",
+            "Create your free Familia account."
+          ],
+          es: [
+            "Comienza tu camino",
+            "Crea tu cuenta gratuita de Familia."
+          ]
+        },
+
+        forgot: {
+          en: [
+            "Forgot your password?",
+            "Enter your email to request a password reset link."
+          ],
+          es: [
+            "¿Olvidaste tu contraseña?",
+            "Ingresa tu correo para solicitar un enlace de recuperación."
+          ]
+        },
+
+        reset: {
+          en: [
+            "Create a new password",
+            "Choose a new password for your account."
+          ],
+          es: [
+            "Crea una nueva contraseña",
+            "Elige una nueva contraseña para tu cuenta."
+          ]
+        }
+
+      };
+
+      const forms = {
+
+        signin: "signinForm",
+        signup: "signupForm",
+        forgot: "forgotPasswordForm",
+        reset: "resetPasswordForm"
+
+      };
+
+      function clearMessage() {
+
+        const element =
+          document.getElementById("authMessage");
+
+        element.hidden = true;
+        element.textContent = "";
+        element.className = "message";
+
+      }
+
+      function showMessage(message, type = "info") {
+
+        const element =
+          document.getElementById("authMessage");
+
+        element.textContent = String(message);
+
+        element.className =
+          "message " + (
+            ["error", "success", "info"].includes(type)
+              ? type
+              : "info"
+          );
+
+        element.hidden = false;
+
+      }
+
+      function renderHeading() {
+
+        const text = copy[mode][language];
+
+        document.getElementById("authTitle")
+          .textContent = text[0];
+
+        document.getElementById("authSubtitle")
+          .textContent = text[1];
+
+      }
+
+      function setMode(nextMode, preserveMessage = false) {
+
+        if (!Object.hasOwn(forms, nextMode)) {
+          nextMode = "signin";
+        }
+
+        mode = nextMode;
+
+        Object.entries(forms).forEach(([key, id]) => {
+
+          document.getElementById(id).hidden =
+            key !== mode;
+
+        });
+
+        document.getElementById("authTabs").hidden =
+          !["signin", "signup"].includes(mode);
+
+        document.getElementById("signinTab")
+          .classList.toggle("active", mode === "signin");
+
+        document.getElementById("signupTab")
+          .classList.toggle("active", mode === "signup");
+
+        document.getElementById("signinTab")
+          .setAttribute(
+            "aria-pressed", String(mode === "signin")
+          );
+
+        document.getElementById("signupTab")
+          .setAttribute(
+            "aria-pressed", String(mode === "signup")
+          );
+
+        document.getElementById("resendSection")
+          .hidden = true;
+
+        if (!preserveMessage) {
+          clearMessage();
+        }
+
+        renderHeading();
+
+      }
+
+      function applyLanguage() {
+
+        document.documentElement.lang = language;
+
+        document.querySelectorAll("[data-en][data-es]")
+          .forEach(element => {
+
+            element.textContent =
+              element.dataset[language];
+
+          });
+
+        document.getElementById("languageButton")
+          .textContent = language === "en" ? "ES" : "EN";
+
+        document.querySelectorAll(
+          "[data-password-target]"
+        ).forEach(button => {
+
+          const input = document.getElementById(
+            button.dataset.passwordTarget
+          );
+
+          button.textContent =
+            input.type === "password"
+              ? (language === "en" ? "Show" : "Mostrar")
+              : (language === "en" ? "Hide" : "Ocultar");
+
+        });
+
+        renderHeading();
+
+        savePreference("familia-language", language);
+
+        document.dispatchEvent(
+          new CustomEvent("familia:language-change", {
+            detail: { language }
+          })
+        );
+
+      }
+
+      function applyTheme() {
+
+        const actualTheme =
+          theme === "system"
+            ? (
+                window.matchMedia(
+                  "(prefers-color-scheme: dark)"
+                ).matches ? "dark" : "light"
+              )
+            : theme;
+
+        document.documentElement.dataset.theme =
+          actualTheme;
+
+        document.getElementById("themeButton")
+          .textContent =
+            actualTheme === "dark" ? "☀" : "☾";
+
+        savePreference("familia-theme", theme);
+
+      }
+
+      document.getElementById("signinTab")
+        .addEventListener("click", () => {
+
+          setMode("signin");
+
+        });
+
+      document.getElementById("signupTab")
+        .addEventListener("click", () => {
+
+          setMode("signup");
+
+        });
+
+      document.getElementById("forgotPasswordButton")
+        .addEventListener("click", () => {
+
+          document.getElementById("resetEmail").value =
+            document.getElementById("signinEmail").value;
+
+          setMode("forgot");
+
+        });
+
+      document.querySelectorAll("[data-auth-mode]")
+        .forEach(button => {
+
+          button.addEventListener("click", () => {
+
+            setMode(button.dataset.authMode);
+
+          });
+
+        });
+
+      document.querySelectorAll("[data-password-target]")
+        .forEach(button => {
+
+          button.addEventListener("click", () => {
+
+            const input = document.getElementById(
+              button.dataset.passwordTarget
+            );
+
+            const show = input.type === "password";
+
+            input.type = show ? "text" : "password";
+
+            button.textContent = show
+              ? (language === "en" ? "Hide" : "Ocultar")
+              : (language === "en" ? "Show" : "Mostrar");
+
+          });
+
+        });
+
+      document.getElementById("languageButton")
+        .addEventListener("click", () => {
+
+          language = language === "en" ? "es" : "en";
+
+          applyLanguage();
+
+        });
+
+      document.getElementById("themeButton")
+        .addEventListener("click", () => {
+
+          theme =
+            document.documentElement.dataset.theme
+              === "dark" ? "light" : "dark";
+
+          applyTheme();
+
+        });
+
+      document.querySelectorAll(".copyright-year")
+        .forEach(element => {
+
+          element.textContent = new Date().getFullYear();
+
+        });
+
+      // Prevent form submissions until auth.js
+      // has successfully initialized authentication.
+
+      document.querySelectorAll("form")
+        .forEach(form => {
+
+          form.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+          });
+
+        });
+
+      window.FamiliaAuthUI = Object.freeze({
+
+        setMode,
+
+        showMessage,
+
+        clearMessage,
+
+        getMode() {
+          return mode;
+        },
+
+        getLanguage() {
+          return language;
+        },
+
+        setBusy(busy) {
+
+          document.querySelectorAll("[data-auth-submit]")
+            .forEach(button => {
+
+              button.disabled = Boolean(busy);
+
+            });
+
+        },
+
+        setReady() {
+
+          document.querySelectorAll("[data-auth-submit]")
+            .forEach(button => {
+
+              button.disabled = false;
+
+            });
+
+          document.getElementById("connectionStatus")
+            .hidden = true;
+
+        }
+
+      });
+
+      const requestedMode =
+        new URLSearchParams(window.location.search)
+          .get("mode");
+
+      if (requestedMode === "signup") {
+        setMode("signup");
+      } else if (requestedMode === "forgot") {
+        setMode("forgot");
+      } else if (requestedMode === "reset") {
+        setMode("reset");
+      } else {
+        setMode("signin");
+      }
+
+      applyLanguage();
+      applyTheme();
+
+    })();
+
+  </script>
+
+  <!-- SUPABASE AND AUTHENTICATION -->
+
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+  </script>
+
+  <script defer src="config.js"></script>
+
+  <script defer src="auth.js"></script>
+
+</body>
+
+</html>
