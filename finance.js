@@ -1455,12 +1455,9 @@
                         panel.append(
 
                             A.progress(
-                                row.actual_amount ??
-                                    row.actual_spent ??
-                                    row.total_spent ??
-                                    0,
+                                row.actual_spending ?? 0,
 
-                                row.planned_amount ?? 0,
+row.effective_budget ?? row.planned_amount ?? 0,
 
                                 row.category_name ||
                                     row.name ||
