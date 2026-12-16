@@ -1,0 +1,2531 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#56816C">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Familia — Your Household</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    .startup-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 24px;
+      background: #F5F1E8;
+      color: #355B49;
+    }
+
+    .startup-screen h1 {
+      font-family: Georgia, serif;
+      font-size: 42px;
+      font-weight: 400;
+      margin: 0 0 12px;
+    }
+
+    .startup-screen p {
+      font-size: 14px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ======================================================
+       APPLICATION STARTUP
+       ====================================================== -->
+
+  <div id="startupScreen" class="startup-screen">
+
+    <div>
+
+      <svg width="65" height="65"
+           viewBox="0 0 50 50"
+           aria-hidden="true">
+
+        <g fill="none"
+           stroke="#56816C"
+           stroke-width="3"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+          <path d="M3 23 L25 4 L47 23"/>
+          <path d="M9 20 V46 H41 V20"/>
+
+        </g>
+
+        <path fill="#56816C"
+              d="M15 28
+                 C15 18 25 22 25 27
+                 C25 22 35 18 35 28
+                 C35 34 25 41 25 41
+                 C25 41 15 34 15 28"/>
+
+      </svg>
+
+      <h1>Familia</h1>
+
+      <p>BY SCOLA SOFTWARE</p>
+
+      <div class="loading-spinner"
+           id="startupSpinner"></div>
+
+      <p id="startupMessage"
+         role="status"
+         aria-live="polite">
+
+        Loading your Familia workspace...
+
+      </p>
+
+      <button type="button"
+              id="retryStartupButton"
+              hidden>
+
+        Try Again
+
+      </button>
+
+      <a href="login.html"
+         id="startupLoginLink"
+         hidden>
+
+        Return to Sign In
+
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       HOUSEHOLD ONBOARDING
+       ====================================================== -->
+
+  <section id="onboardingScreen"
+           class="onboarding-screen"
+           hidden>
+
+    <div class="onboarding-container">
+
+      <div class="onboarding-header">
+
+        <span class="brand-name">Familia</span>
+
+        <span class="brand-subtitle">
+          BY SCOLA SOFTWARE
+        </span>
+
+        <div class="onboarding-preferences">
+
+          <button type="button"
+                  id="onboardingLanguageButton"
+                  class="icon-button">
+
+            ES
+
+          </button>
+
+          <button type="button"
+                  id="onboardingThemeButton"
+                  class="icon-button"
+                  aria-label="Toggle theme">
+
+            ☾
+
+          </button>
+
+          <button type="button"
+                  id="onboardingSignOutButton"
+                  class="button button-secondary"
+                  data-i18n="signOut">
+
+            Sign Out
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="onboarding-card">
+
+        <div class="onboarding-progress">
+
+          <span data-onboarding-indicator="1"
+                class="active">1</span>
+
+          <span class="progress-line"></span>
+
+          <span data-onboarding-indicator="2">2</span>
+
+          <span class="progress-line"></span>
+
+          <span data-onboarding-indicator="3">3</span>
+
+        </div>
+
+        <div id="onboardingMessage"
+             class="message"
+             role="status"
+             aria-live="polite"
+             hidden></div>
+
+        <!-- STEP ONE -->
+
+        <section data-onboarding-step="1">
+
+          <span class="eyebrow"
+                data-i18n="gettingStarted">
+
+            Getting Started
+
+          </span>
+
+          <h1 data-i18n="welcomeToFamilia">
+
+            Welcome to Familia
+
+          </h1>
+
+          <p data-i18n="onboardingIntro">
+
+            Let's create a financial workspace
+            that fits your household.
+
+          </p>
+
+          <form id="onboardingProfileForm">
+
+            <div class="form-group">
+
+              <label for="onboardingName"
+                     data-i18n="fullName">
+
+                Full Name
+
+              </label>
+
+              <input type="text"
+                     id="onboardingName"
+                     name="full_name"
+                     maxlength="120"
+                     autocomplete="name"
+                     required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="onboardingLanguage"
+                     data-i18n="language">
+
+                Language
+
+              </label>
+
+              <select id="onboardingLanguage"
+                      name="language">
+
+                <option value="en">English</option>
+                <option value="es">Español</option>
+
+              </select>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="onboardingMode"
+                     data-i18n="interfaceMode">
+
+                Interface Mode
+
+              </label>
+
+              <select id="onboardingMode"
+                      name="interface_mode">
+
+                <option value="simple"
+                        data-i18n="simpleMode">
+
+                  Simple Mode
+
+                </option>
+
+                <option value="advanced"
+                        data-i18n="advancedMode">
+
+                  Advanced Mode
+
+                </option>
+
+              </select>
+
+              <p class="helper-text"
+                 data-i18n="interfaceModeHelp">
+
+                Simple Mode focuses on everyday
+                finances. Advanced Mode displays
+                more detailed financial tools.
+                You can change this later.
+
+              </p>
+
+            </div>
+
+            <button type="submit"
+                    class="button button-primary button-block"
+                    data-i18n="continue">
+
+              Continue
+
+            </button>
+
+          </form>
+
+        </section>
+
+        <!-- STEP TWO -->
+
+        <section data-onboarding-step="2" hidden>
+
+          <h1 data-i18n="setupHousehold">
+
+            Set Up Your Household
+
+          </h1>
+
+          <p data-i18n="householdSetupIntro">
+
+            Create a household, join an existing one,
+            or explore Familia using example data.
+
+          </p>
+
+          <div class="onboarding-options">
+
+            <button type="button"
+                    class="option-card active"
+                    data-household-option="create">
+
+              <span class="option-icon">⌂</span>
+
+              <strong data-i18n="createHousehold">
+
+                Create Household
+
+              </strong>
+
+              <span data-i18n="createHouseholdHelp">
+
+                Start your own financial workspace.
+
+              </span>
+
+            </button>
+
+            <button type="button"
+                    class="option-card"
+                    data-household-option="join">
+
+              <span class="option-icon">＋</span>
+
+              <strong data-i18n="joinHousehold">
+
+                Join Household
+
+              </strong>
+
+              <span data-i18n="joinHouseholdHelp">
+
+                Use an invitation from a family member.
+
+              </span>
+
+            </button>
+
+            <button type="button"
+                    class="option-card"
+                    data-household-option="demo">
+
+              <span class="option-icon">◈</span>
+
+              <strong data-i18n="demoHousehold">
+
+                Demo Household
+
+              </strong>
+
+              <span data-i18n="demoHouseholdHelp">
+
+                Explore using fictional financial records.
+
+              </span>
+
+            </button>
+
+          </div>
+
+          <!-- CREATE HOUSEHOLD -->
+
+          <form id="createHouseholdForm">
+
+            <div class="form-group">
+
+              <label for="householdName"
+                     data-i18n="householdName">
+
+                Household Name
+
+              </label>
+
+              <input type="text"
+                     id="householdName"
+                     name="name"
+                     maxlength="120"
+                     placeholder="My Family"
+                     required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="householdType"
+                     data-i18n="householdType">
+
+                Household Type
+
+              </label>
+
+              <select id="householdType"
+                      name="household_type">
+
+                <option value="family"
+                        data-i18n="family">
+
+                  Family
+
+                </option>
+
+                <option value="individual"
+                        data-i18n="individual">
+
+                  Individual
+
+                </option>
+
+                <option value="couple"
+                        data-i18n="couple">
+
+                  Couple
+
+                </option>
+
+                <option value="shared"
+                        data-i18n="sharedHousehold">
+
+                  Shared Household
+
+                </option>
+
+                <option value="other"
+                        data-i18n="other">
+
+                  Other
+
+                </option>
+
+              </select>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="householdCurrency"
+                     data-i18n="currency">
+
+                Currency
+
+              </label>
+
+              <select id="householdCurrency"
+                      name="currency">
+
+                <option value="USD">USD — US Dollar</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="CAD">CAD — Canadian Dollar</option>
+                <option value="GBP">GBP — British Pound</option>
+                <option value="MXN">MXN — Mexican Peso</option>
+                <option value="COP">COP — Colombian Peso</option>
+                <option value="PEN">PEN — Peruvian Sol</option>
+
+              </select>
+
+              <p class="helper-text"
+                 data-i18n="currencyHelp">
+
+                Records use your selected household
+                currency. Automatic currency conversion
+                is not enabled.
+
+              </p>
+
+            </div>
+
+            <button type="submit"
+                    class="button button-primary button-block"
+                    data-i18n="createHousehold">
+
+              Create Household
+
+            </button>
+
+          </form>
+
+          <!-- JOIN HOUSEHOLD -->
+
+          <form id="joinHouseholdForm" hidden>
+
+            <div class="form-group">
+
+              <label for="invitationCode"
+                     data-i18n="invitationCode">
+
+                Invitation Code
+
+              </label>
+
+              <input type="text"
+                     id="invitationCode"
+                     name="invitation_code"
+                     autocomplete="off"
+                     spellcheck="false"
+                     maxlength="36"
+                     required>
+
+              <p class="helper-text"
+                 data-i18n="invitationHelp">
+
+                Enter the invitation code shared
+                by your household owner.
+
+              </p>
+
+            </div>
+
+            <button type="submit"
+                    class="button button-primary button-block"
+                    data-i18n="joinHousehold">
+
+              Join Household
+
+            </button>
+
+          </form>
+
+          <!-- DEMO HOUSEHOLD -->
+
+          <div id="demoHouseholdPanel" hidden>
+
+            <p data-i18n="demoExplanation">
+
+              A separate demonstration household
+              lets you explore Familia without entering
+              your real financial information.
+
+            </p>
+
+            <button type="button"
+                    id="createDemoButton"
+                    class="button button-primary button-block"
+                    data-i18n="createDemo">
+
+              Create Demo Household
+
+            </button>
+
+          </div>
+
+          <button type="button"
+                  class="button button-text"
+                  data-onboarding-back="1"
+                  data-i18n="back">
+
+            Back
+
+          </button>
+
+        </section>
+
+        <!-- STEP THREE -->
+
+        <section data-onboarding-step="3" hidden>
+
+          <div class="onboarding-success-icon">
+
+            ✓
+
+          </div>
+
+          <h1 data-i18n="householdReady">
+
+            Your Household Is Ready
+
+          </h1>
+
+          <p data-i18n="onboardingCompleteIntro">
+
+            Start with your income, expenses and
+            financial goals. You can add more details
+            whenever you're ready.
+
+          </p>
+
+          <div id="onboardingHouseholdSummary"
+               class="summary-card"></div>
+
+          <button type="button"
+                  id="finishOnboardingButton"
+                  class="button button-primary button-block"
+                  data-i18n="openDashboard">
+
+            Open My Dashboard
+
+          </button>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ======================================================
+       MAIN APPLICATION
+       ====================================================== -->
+
+  <div id="appShell" class="app-shell" hidden>
+
+    <div id="mobileOverlay"
+         class="mobile-overlay"
+         hidden></div>
+
+    <!-- SIDEBAR -->
+
+    <aside id="sidebar" class="sidebar">
+
+      <div class="sidebar-brand">
+
+        <a href="#dashboard"
+           class="brand"
+           data-page="dashboard"
+           aria-label="Familia dashboard">
+
+          <svg class="brand-logo"
+               viewBox="0 0 50 50"
+               aria-hidden="true">
+
+            <g fill="none"
+               stroke="currentColor"
+               stroke-width="3"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+
+              <path d="M3 23 L25 4 L47 23"/>
+              <path d="M9 20 V46 H41 V20"/>
+
+            </g>
+
+            <path fill="currentColor"
+                  d="M15 28
+                     C15 18 25 22 25 27
+                     C25 22 35 18 35 28
+                     C35 34 25 41 25 41
+                     C25 41 15 34 15 28"/>
+
+          </svg>
+
+          <span class="brand-text">
+
+            <span class="brand-name">Familia</span>
+
+            <span class="brand-subtitle">
+
+              BY SCOLA SOFTWARE
+
+            </span>
+
+          </span>
+
+        </a>
+
+        <button type="button"
+                id="collapseSidebarButton"
+                class="icon-button"
+                aria-label="Collapse sidebar"
+                aria-expanded="true">
+
+          ‹
+
+        </button>
+
+      </div>
+
+      <!-- HOUSEHOLD SWITCHER -->
+
+      <div class="household-switcher">
+
+        <div class="household-avatar"
+             id="householdAvatar">
+
+          F
+
+        </div>
+
+        <div class="household-switcher-content">
+
+          <label for="householdSelect"
+                 class="sr-only"
+                 data-i18n="selectHousehold">
+
+            Select Household
+
+          </label>
+
+          <select id="householdSelect"></select>
+
+          <span id="householdRole"
+                class="household-role"></span>
+
+        </div>
+
+      </div>
+
+      <!-- NAVIGATION -->
+
+      <nav id="sidebarNavigation"
+           class="sidebar-navigation"
+           aria-label="Application navigation">
+
+        <div class="nav-group">
+
+          <span class="nav-group-title"
+                data-i18n="overview">
+
+            Overview
+
+          </span>
+
+          <button class="nav-item active"
+                  data-page="dashboard"
+                  data-roles="owner,adult,viewer,limited">
+
+            <span class="nav-icon">⌂</span>
+            <span data-i18n="dashboard">Dashboard</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="assistant"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">✦</span>
+            <span data-i18n="smartAssistant">Smart Assistant</span>
+
+            <span id="assistantCount"
+                  class="nav-count"
+                  hidden></span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="roadmap"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">↗</span>
+            <span data-i18n="financialRoadmap">Financial Roadmap</span>
+
+          </button>
+
+        </div>
+
+        <div class="nav-group">
+
+          <span class="nav-group-title"
+                data-i18n="moneyManagement">
+
+            Money Management
+
+          </span>
+
+          <button class="nav-item"
+                  data-page="transactions"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">⇄</span>
+            <span data-i18n="transactions">Transactions</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="income"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">↙</span>
+            <span data-i18n="income">Income</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="expenses"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">↗</span>
+            <span data-i18n="expenses">Expenses</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="budgets"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">▤</span>
+            <span data-i18n="budgets">Budgets</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="accounts"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">▱</span>
+            <span data-i18n="accounts">Accounts</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="subscriptions"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">⟳</span>
+            <span data-i18n="subscriptions">Subscriptions</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="paychecks"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">▣</span>
+            <span data-i18n="paycheckPlanner">Paycheck Planner</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="envelopes"
+                  data-advanced="true"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">✉</span>
+            <span data-i18n="envelopes">Envelopes</span>
+
+          </button>
+
+        </div>
+
+        <div class="nav-group">
+
+          <span class="nav-group-title"
+                data-i18n="familyLife">
+
+            Family & Life
+
+          </span>
+
+          <button class="nav-item"
+                  data-page="family"
+                  data-roles="owner,adult,viewer,limited">
+
+            <span class="nav-icon">♧</span>
+            <span data-i18n="familyMembers">Family Members</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="activities"
+                  data-roles="owner,adult,viewer,limited">
+
+            <span class="nav-icon">☆</span>
+            <span data-i18n="activities">Activities</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="events"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">◇</span>
+            <span data-i18n="events">Events & Vacations</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="allowances"
+                  data-roles="owner,adult,viewer,limited">
+
+            <span class="nav-icon">◎</span>
+            <span data-i18n="allowances">Allowances & Chores</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="calendar"
+                  data-roles="owner,adult,viewer,limited">
+
+            <span class="nav-icon">▦</span>
+            <span data-i18n="calendar">Calendar</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="shopping"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">▧</span>
+            <span data-i18n="shoppingPlanner">Shopping Planner</span>
+
+          </button>
+
+        </div>
+
+        <div class="nav-group">
+
+          <span class="nav-group-title"
+                data-i18n="financialFuture">
+
+            Financial Future
+
+          </span>
+
+          <button class="nav-item"
+                  data-page="debts"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">▰</span>
+            <span data-i18n="debtManagement">Debt Management</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="savings"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">◎</span>
+            <span data-i18n="savingsGoals">Savings Goals</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="net-worth"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">◈</span>
+            <span data-i18n="netWorth">Net Worth</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="wealth"
+                  data-advanced="true"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">↗</span>
+            <span data-i18n="wealthPlanning">Wealth & Retirement</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="simulations"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">≋</span>
+            <span data-i18n="simulations">Financial Simulators</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="purchases"
+                  data-advanced="true"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">◇</span>
+            <span data-i18n="purchasePlanner">Purchase Planner</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="careers"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">↑</span>
+            <span data-i18n="careerPlanning">Career Planning</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="side-hustles"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">▥</span>
+            <span data-i18n="sideHustles">Side Hustles</span>
+
+          </button>
+
+        </div>
+
+        <div class="nav-group">
+
+          <span class="nav-group-title"
+                data-i18n="supportAndLearning">
+
+            Support & Learning
+
+          </span>
+
+          <button class="nav-item emergency-nav"
+                  data-page="emergency"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">♡</span>
+            <span data-i18n="emergencyMode">Emergency Mode</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="academy"
+                  data-roles="owner,adult,viewer,limited">
+
+            <span class="nav-icon">▥</span>
+            <span data-i18n="financialAcademy">Financial Academy</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="resources"
+                  data-roles="owner,adult,viewer,limited">
+
+            <span class="nav-icon">⊕</span>
+            <span data-i18n="communityResources">Community Resources</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="assistance"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">♡</span>
+            <span data-i18n="assistanceTracker">Assistance Tracker</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="milestones"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">☆</span>
+            <span data-i18n="milestones">Milestones</span>
+
+          </button>
+
+          <button class="nav-item"
+                  data-page="reports"
+                  data-roles="owner,adult,viewer">
+
+            <span class="nav-icon">▧</span>
+            <span data-i18n="reports">Reports</span>
+
+          </button>
+
+        </div>
+
+        <div class="nav-group">
+
+          <span class="nav-group-title"
+                data-i18n="preferences">
+
+            Preferences
+
+          </span>
+
+          <button class="nav-item"
+                  data-page="settings"
+                  data-roles="owner,adult,viewer,limited">
+
+            <span class="nav-icon">⚙</span>
+            <span data-i18n="settings">Settings</span>
+
+          </button>
+
+        </div>
+
+      </nav>
+
+      <!-- SIDEBAR FOOTER -->
+
+      <div class="sidebar-footer">
+
+        <div class="sidebar-user">
+
+          <div id="sidebarUserAvatar"
+               class="user-avatar">
+
+            U
+
+          </div>
+
+          <div class="sidebar-user-info">
+
+            <strong id="sidebarUserName">
+
+              User
+
+            </strong>
+
+            <span id="sidebarUserEmail"></span>
+
+          </div>
+
+          <button type="button"
+                  id="sidebarSignOutButton"
+                  class="icon-button"
+                  aria-label="Sign out">
+
+            ↪
+
+          </button>
+
+        </div>
+
+        <div class="version-label">
+
+          Familia V1.0 Ultimate
+
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- ====================================================
+         WORKSPACE
+         ==================================================== -->
+
+    <div class="workspace">
+
+      <!-- TOP HEADER -->
+
+      <header class="topbar">
+
+        <div class="topbar-left">
+
+          <button type="button"
+                  id="mobileMenuButton"
+                  class="icon-button mobile-menu-button"
+                  aria-label="Open navigation"
+                  aria-expanded="false">
+
+            ☰
+
+          </button>
+
+          <div class="breadcrumb">
+
+            <span id="breadcrumbHousehold">
+
+              Familia
+
+            </span>
+
+            <span aria-hidden="true">/</span>
+
+            <strong id="breadcrumbPage"
+                    data-i18n="dashboard">
+
+              Dashboard
+
+            </strong>
+
+          </div>
+
+        </div>
+
+        <div class="topbar-actions">
+
+          <button type="button"
+                  id="quickAddButton"
+                  class="button button-primary"
+                  data-write-only>
+
+            <span aria-hidden="true">＋</span>
+            <span data-i18n="quickAdd">Quick Add</span>
+
+          </button>
+
+          <button type="button"
+                  id="languageButton"
+                  class="icon-button"
+                  aria-label="Change language">
+
+            ES
+
+          </button>
+
+          <button type="button"
+                  id="themeButton"
+                  class="icon-button"
+                  aria-label="Toggle theme">
+
+            ☾
+
+          </button>
+
+          <button type="button"
+                  id="notificationsButton"
+                  class="icon-button notification-button"
+                  aria-label="Notifications"
+                  aria-expanded="false">
+
+            <span aria-hidden="true">♢</span>
+
+            <span id="notificationCount"
+                  class="notification-count"
+                  hidden></span>
+
+          </button>
+
+          <button type="button"
+                  id="profileButton"
+                  class="user-avatar"
+                  aria-label="Profile settings">
+
+            U
+
+          </button>
+
+        </div>
+
+      </header>
+
+      <!-- APPLICATION BANNERS -->
+
+      <div id="globalBanners">
+
+        <div id="demoBanner"
+             class="app-banner demo-banner"
+             hidden>
+
+          <span data-i18n="demoBanner">
+
+            Demo Household — Example data only.
+
+          </span>
+
+        </div>
+
+        <div id="emergencyBanner"
+             class="app-banner emergency-banner"
+             hidden>
+
+          <span>
+
+            <strong data-i18n="emergencyMode">
+
+              Emergency Mode
+
+            </strong>
+
+            <span data-i18n="emergencyActive">
+
+              Your recovery workspace is active.
+
+            </span>
+
+          </span>
+
+          <button type="button"
+                  class="button button-secondary"
+                  data-page="emergency"
+                  data-i18n="viewRecoveryPlan">
+
+            View Recovery Plan
+
+          </button>
+
+        </div>
+
+        <div id="readonlyBanner"
+             class="app-banner"
+             hidden>
+
+          <span data-i18n="readonlyAccess">
+
+            You have read-only or limited access
+            to this household.
+
+          </span>
+
+        </div>
+
+        <div id="globalErrorBanner"
+             class="app-banner error-banner"
+             role="alert"
+             hidden>
+
+          <span id="globalErrorMessage"></span>
+
+          <button type="button"
+                  id="dismissGlobalError"
+                  class="icon-button"
+                  aria-label="Dismiss error">
+
+            ×
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- PAGE CONTENT -->
+
+      <main id="mainContent"
+            class="main-content"
+            tabindex="-1">
+
+        <div class="page-header">
+
+          <div>
+
+            <h1 id="pageTitle">
+
+              Dashboard
+
+            </h1>
+
+            <p id="pageSubtitle">
+
+              Your household financial overview.
+
+            </p>
+
+          </div>
+
+          <div id="pageActions"
+               class="page-actions"></div>
+
+        </div>
+
+        <div id="pageLoading"
+             class="page-loading"
+             role="status"
+             hidden>
+
+          <div class="loading-spinner"></div>
+
+          <span data-i18n="loading">
+
+            Loading...
+
+          </span>
+
+        </div>
+
+        <div id="pageError"
+             class="message error"
+             role="alert"
+             hidden></div>
+
+        <!-- Rendered by app.js and feature modules -->
+
+        <div id="pageContent"
+             class="page-content"></div>
+
+      </main>
+
+      <footer class="workspace-footer">
+
+        <span>
+
+          Familia · Scola Software
+
+        </span>
+
+        <span data-i18n="financialDisclaimer">
+
+          Financial planning estimates are not guarantees.
+
+        </span>
+
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       DASHBOARD TEMPLATE
+       ====================================================== -->
+
+  <template id="dashboardTemplate">
+
+    <section class="dashboard-welcome">
+
+      <div>
+
+        <span class="eyebrow"
+              data-i18n="yourFinancialJourney">
+
+          Your Financial Journey
+
+        </span>
+
+        <h2 id="dashboardGreeting">
+
+          Welcome to Familia
+
+        </h2>
+
+        <p id="dashboardWelcomeMessage">
+
+          Here is your household financial overview.
+
+        </p>
+
+      </div>
+
+      <button type="button"
+              class="button button-secondary"
+              data-page="roadmap"
+              data-i18n="viewRoadmap">
+
+        View Roadmap
+
+      </button>
+
+    </section>
+
+    <!-- FINANCIAL METRICS -->
+
+    <section class="metrics-grid">
+
+      <article class="metric-card">
+
+        <span class="metric-label"
+              data-i18n="monthlyIncome">
+
+          Monthly Income
+
+        </span>
+
+        <strong id="metricIncome"
+                class="metric-value">
+
+          —
+
+        </strong>
+
+        <span class="metric-caption"
+              data-i18n="recordedThisMonth">
+
+          Recorded this month
+
+        </span>
+
+      </article>
+
+      <article class="metric-card">
+
+        <span class="metric-label"
+              data-i18n="monthlyExpenses">
+
+          Monthly Expenses
+
+        </span>
+
+        <strong id="metricExpenses"
+                class="metric-value">
+
+          —
+
+        </strong>
+
+        <span class="metric-caption"
+              data-i18n="recordedThisMonth">
+
+          Recorded this month
+
+        </span>
+
+      </article>
+
+      <article class="metric-card">
+
+        <span class="metric-label"
+              data-i18n="monthlyCashflow">
+
+          Income Less Expenses
+
+        </span>
+
+        <strong id="metricCashflow"
+                class="metric-value">
+
+          —
+
+        </strong>
+
+        <span class="metric-caption"
+              data-i18n="recordedFinancialActivity">
+
+          Recorded financial activity
+
+        </span>
+
+      </article>
+
+      <article class="metric-card">
+
+        <span class="metric-label"
+              data-i18n="liquidBalance">
+
+          Liquid Account Balance
+
+        </span>
+
+        <strong id="metricAvailableCash"
+                class="metric-value">
+
+          —
+
+        </strong>
+
+        <span class="metric-caption"
+              data-i18n="cashCheckingSavings">
+
+          Recorded cash, checking and savings
+
+        </span>
+
+      </article>
+
+      <article class="metric-card">
+
+        <span class="metric-label"
+              data-i18n="totalSavings">
+
+          Designated Savings
+
+        </span>
+
+        <strong id="metricSavings"
+                class="metric-value">
+
+          —
+
+        </strong>
+
+        <span class="metric-caption"
+              data-i18n="savingsGoals">
+
+          Savings Goals
+
+        </span>
+
+      </article>
+
+      <article class="metric-card">
+
+        <span class="metric-label"
+              data-i18n="totalDebt">
+
+          Total Debt
+
+        </span>
+
+        <strong id="metricDebt"
+                class="metric-value">
+
+          —
+
+        </strong>
+
+        <span class="metric-caption"
+              data-i18n="outstandingDebt">
+
+          Recorded outstanding balances
+
+        </span>
+
+      </article>
+
+      <article class="metric-card"
+               data-advanced="true">
+
+        <span class="metric-label"
+              data-i18n="netWorth">
+
+          Net Worth
+
+        </span>
+
+        <strong id="metricNetWorth"
+                class="metric-value">
+
+          —
+
+        </strong>
+
+        <span class="metric-caption"
+              data-i18n="assetsMinusLiabilities">
+
+          Assets minus liabilities
+
+        </span>
+
+      </article>
+
+      <article class="metric-card"
+               data-advanced="true">
+
+        <span class="metric-label"
+              data-i18n="emergencyCoverage">
+
+          Emergency Fund Coverage
+
+        </span>
+
+        <strong id="metricEmergencyCoverage"
+                class="metric-value">
+
+          —
+
+        </strong>
+
+        <span class="metric-caption"
+              data-i18n="monthsOfObligations">
+
+          Months of required obligations
+
+        </span>
+
+      </article>
+
+    </section>
+
+    <!-- CHARTS AND FINANCIAL STATUS -->
+
+    <section class="dashboard-grid">
+
+      <article class="panel panel-wide">
+
+        <div class="panel-header">
+
+          <div>
+
+            <h3 data-i18n="incomeAndExpenses">
+
+              Income & Expenses
+
+            </h3>
+
+            <p data-i18n="monthlyFinancialActivity">
+
+              Monthly recorded financial activity.
+
+            </p>
+
+          </div>
+
+          <select id="dashboardChartPeriod"
+                  aria-label="Chart period">
+
+            <option value="3">3 months</option>
+            <option value="6" selected>6 months</option>
+            <option value="12">12 months</option>
+
+          </select>
+
+        </div>
+
+        <div id="incomeExpenseChart"
+             class="chart-container"></div>
+
+      </article>
+
+      <article class="panel">
+
+        <div class="panel-header">
+
+          <div>
+
+            <h3 data-i18n="spendingBreakdown">
+
+              Spending Breakdown
+
+            </h3>
+
+            <p data-i18n="spendingByCategory">
+
+              Current month by category.
+
+            </p>
+
+          </div>
+
+        </div>
+
+        <div id="spendingChart"
+             class="chart-container"></div>
+
+      </article>
+
+      <article class="panel">
+
+        <div class="panel-header">
+
+          <h3 data-i18n="budgetOverview">
+
+            Budget Overview
+
+          </h3>
+
+          <button type="button"
+                  class="button button-text"
+                  data-page="budgets"
+                  data-i18n="viewAll">
+
+            View All
+
+          </button>
+
+        </div>
+
+        <div id="dashboardBudgets"></div>
+
+      </article>
+
+      <article class="panel">
+
+        <div class="panel-header">
+
+          <h3 data-i18n="upcomingPayments">
+
+            Upcoming Payments
+
+          </h3>
+
+          <button type="button"
+                  class="button button-text"
+                  data-page="calendar"
+                  data-i18n="viewCalendar">
+
+            View Calendar
+
+          </button>
+
+        </div>
+
+        <div id="dashboardUpcoming"></div>
+
+      </article>
+
+      <article class="panel">
+
+        <div class="panel-header">
+
+          <h3 data-i18n="savingsProgress">
+
+            Savings Progress
+
+          </h3>
+
+          <button type="button"
+                  class="button button-text"
+                  data-page="savings"
+                  data-i18n="viewAll">
+
+            View All
+
+          </button>
+
+        </div>
+
+        <div id="dashboardSavings"></div>
+
+      </article>
+
+      <article class="panel assistant-panel">
+
+        <div class="panel-header">
+
+          <h3>
+
+            ✦
+
+            <span data-i18n="smartAssistant">
+
+              Smart Assistant
+
+            </span>
+
+          </h3>
+
+          <button type="button"
+                  class="button button-text"
+                  data-page="assistant"
+                  data-i18n="viewAll">
+
+            View All
+
+          </button>
+
+        </div>
+
+        <div id="dashboardRecommendations"></div>
+
+      </article>
+
+      <article class="panel panel-wide">
+
+        <div class="panel-header">
+
+          <h3 data-i18n="recentTransactions">
+
+            Recent Transactions
+
+          </h3>
+
+          <button type="button"
+                  class="button button-text"
+                  data-page="transactions"
+                  data-i18n="viewAll">
+
+            View All
+
+          </button>
+
+        </div>
+
+        <div id="dashboardTransactions"
+             class="table-container"></div>
+
+      </article>
+
+      <article class="panel panel-wide">
+
+        <div class="panel-header">
+
+          <h3 data-i18n="financialRoadmap">
+
+            Financial Roadmap
+
+          </h3>
+
+          <button type="button"
+                  class="button button-text"
+                  data-page="roadmap"
+                  data-i18n="viewRoadmap">
+
+            View Roadmap
+
+          </button>
+
+        </div>
+
+        <div id="dashboardRoadmap"></div>
+
+      </article>
+
+    </section>
+
+  </template>
+
+  <!-- ======================================================
+       LIMITED MEMBER DASHBOARD
+       ====================================================== -->
+
+  <template id="limitedDashboardTemplate">
+
+    <section class="dashboard-welcome">
+
+      <div>
+
+        <h2 id="limitedGreeting">
+
+          Welcome to Familia
+
+        </h2>
+
+        <p data-i18n="limitedDashboardIntro">
+
+          View your assigned activities,
+          allowances and family responsibilities.
+
+        </p>
+
+      </div>
+
+    </section>
+
+    <div class="dashboard-grid">
+
+      <article class="panel">
+
+        <h3 data-i18n="myActivities">
+
+          My Activities
+
+        </h3>
+
+        <div id="limitedActivities"></div>
+
+        <button type="button"
+                class="button button-secondary"
+                data-page="activities"
+                data-i18n="viewAll">
+
+          View All
+
+        </button>
+
+      </article>
+
+      <article class="panel">
+
+        <h3 data-i18n="myAllowances">
+
+          My Allowances
+
+        </h3>
+
+        <div id="limitedAllowances"></div>
+
+        <button type="button"
+                class="button button-secondary"
+                data-page="allowances"
+                data-i18n="viewAll">
+
+          View All
+
+        </button>
+
+      </article>
+
+      <article class="panel">
+
+        <h3 data-i18n="myTasks">
+
+          My Tasks
+
+        </h3>
+
+        <div id="limitedTasks"></div>
+
+      </article>
+
+      <article class="panel">
+
+        <h3 data-i18n="myCalendar">
+
+          My Calendar
+
+        </h3>
+
+        <div id="limitedCalendar"></div>
+
+      </article>
+
+    </div>
+
+  </template>
+
+  <!-- ======================================================
+       QUICK ADD
+       ====================================================== -->
+
+  <dialog id="quickAddDialog" class="modal">
+
+    <div class="modal-header">
+
+      <h2 data-i18n="quickAdd">
+
+        Quick Add
+
+      </h2>
+
+      <button type="button"
+              class="icon-button"
+              data-close-dialog="quickAddDialog"
+              aria-label="Close">
+
+        ×
+
+      </button>
+
+    </div>
+
+    <div class="modal-body quick-add-grid">
+
+      <button type="button"
+              class="quick-add-option"
+              data-quick-action="income">
+
+        <span class="quick-icon">＋</span>
+
+        <strong data-i18n="addIncome">
+
+          Add Income
+
+        </strong>
+
+      </button>
+
+      <button type="button"
+              class="quick-add-option"
+              data-quick-action="expense">
+
+        <span class="quick-icon">−</span>
+
+        <strong data-i18n="addExpense">
+
+          Add Expense
+
+        </strong>
+
+      </button>
+
+      <button type="button"
+              class="quick-add-option"
+              data-quick-action="transfer">
+
+        <span class="quick-icon">⇄</span>
+
+        <strong data-i18n="transferMoney">
+
+          Record Transfer
+
+        </strong>
+
+      </button>
+
+      <button type="button"
+              class="quick-add-option"
+              data-quick-action="budget">
+
+        <span class="quick-icon">▤</span>
+
+        <strong data-i18n="createBudget">
+
+          Create Budget
+
+        </strong>
+
+      </button>
+
+      <button type="button"
+              class="quick-add-option"
+              data-quick-action="savings">
+
+        <span class="quick-icon">◎</span>
+
+        <strong data-i18n="addSavingsGoal">
+
+          Add Savings Goal
+
+        </strong>
+
+      </button>
+
+      <button type="button"
+              class="quick-add-option"
+              data-quick-action="debt">
+
+        <span class="quick-icon">▰</span>
+
+        <strong data-i18n="addDebt">
+
+          Add Debt
+
+        </strong>
+
+      </button>
+
+      <button type="button"
+              class="quick-add-option"
+              data-quick-action="event">
+
+        <span class="quick-icon">◇</span>
+
+        <strong data-i18n="addEvent">
+
+          Add Event
+
+        </strong>
+
+      </button>
+
+      <button type="button"
+              class="quick-add-option"
+              data-quick-action="family">
+
+        <span class="quick-icon">♧</span>
+
+        <strong data-i18n="addFamilyMember">
+
+          Add Family Member
+
+        </strong>
+
+      </button>
+
+    </div>
+
+  </dialog>
+
+  <!-- ======================================================
+       REUSABLE FORM MODAL
+       ====================================================== -->
+
+  <dialog id="formDialog" class="modal form-modal">
+
+    <div class="modal-header">
+
+      <h2 id="formDialogTitle">
+
+        Add Record
+
+      </h2>
+
+      <button type="button"
+              class="icon-button"
+              data-close-dialog="formDialog"
+              aria-label="Close">
+
+        ×
+
+      </button>
+
+    </div>
+
+    <form id="dynamicForm">
+
+      <div class="modal-body">
+
+        <p id="formDialogDescription"
+           class="muted"></p>
+
+        <div id="formDialogMessage"
+             class="message"
+             role="alert"
+             hidden></div>
+
+        <div id="dynamicFormFields"
+             class="form-grid"></div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button type="button"
+                class="button button-secondary"
+                data-close-dialog="formDialog"
+                data-i18n="cancel">
+
+          Cancel
+
+        </button>
+
+        <button type="submit"
+                id="dynamicFormSubmit"
+                class="button button-primary"
+                data-i18n="save">
+
+          Save
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+  <!-- ======================================================
+       DETAIL MODAL
+       ====================================================== -->
+
+  <dialog id="detailDialog" class="modal detail-modal">
+
+    <div class="modal-header">
+
+      <h2 id="detailDialogTitle">
+
+        Details
+
+      </h2>
+
+      <button type="button"
+              class="icon-button"
+              data-close-dialog="detailDialog"
+              aria-label="Close">
+
+        ×
+
+      </button>
+
+    </div>
+
+    <div id="detailDialogContent"
+         class="modal-body"></div>
+
+    <div id="detailDialogActions"
+         class="modal-footer"></div>
+
+  </dialog>
+
+  <!-- ======================================================
+       CONFIRMATION MODAL
+       ====================================================== -->
+
+  <dialog id="confirmDialog"
+          class="modal confirm-modal">
+
+    <div class="modal-header">
+
+      <h2 id="confirmDialogTitle">
+
+        Confirm Action
+
+      </h2>
+
+    </div>
+
+    <div class="modal-body">
+
+      <p id="confirmDialogMessage"></p>
+
+      <div id="confirmTextGroup"
+           class="form-group"
+           hidden>
+
+        <label for="confirmTextInput"
+               id="confirmTextLabel"></label>
+
+        <input type="text"
+               id="confirmTextInput"
+               autocomplete="off">
+
+      </div>
+
+    </div>
+
+    <div class="modal-footer">
+
+      <button type="button"
+              id="confirmCancelButton"
+              class="button button-secondary"
+              data-i18n="cancel">
+
+        Cancel
+
+      </button>
+
+      <button type="button"
+              id="confirmActionButton"
+              class="button button-danger"
+              data-i18n="confirm">
+
+        Confirm
+
+      </button>
+
+    </div>
+
+  </dialog>
+
+  <!-- ======================================================
+       NOTIFICATIONS DRAWER
+       ====================================================== -->
+
+  <dialog id="notificationsDrawer"
+          class="drawer">
+
+    <div class="drawer-header">
+
+      <h2 data-i18n="notifications">
+
+        Notifications
+
+      </h2>
+
+      <button type="button"
+              class="icon-button"
+              data-close-dialog="notificationsDrawer"
+              aria-label="Close notifications">
+
+        ×
+
+      </button>
+
+    </div>
+
+    <div id="notificationsList"
+         class="drawer-body"></div>
+
+  </dialog>
+
+  <!-- ======================================================
+       HOUSEHOLD MANAGEMENT DIALOG
+       ====================================================== -->
+
+  <dialog id="householdDialog" class="modal">
+
+    <div class="modal-header">
+
+      <h2 data-i18n="manageHouseholds">
+
+        Manage Households
+
+      </h2>
+
+      <button type="button"
+              class="icon-button"
+              data-close-dialog="householdDialog"
+              aria-label="Close">
+
+        ×
+
+      </button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <div id="availableHouseholds"></div>
+
+      <div class="button-row">
+
+        <button type="button"
+                id="newHouseholdButton"
+                class="button button-primary"
+                data-i18n="createHousehold">
+
+          Create Household
+
+        </button>
+
+        <button type="button"
+                id="joinAnotherHouseholdButton"
+                class="button button-secondary"
+                data-i18n="joinHousehold">
+
+          Join Household
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+  <!-- ======================================================
+       GLOBAL TOAST MESSAGES
+       ====================================================== -->
+
+  <div id="toastContainer"
+       class="toast-container"
+       role="status"
+       aria-live="polite"
+       aria-atomic="false"></div>
+
+  <!-- ======================================================
+       REUSABLE EMPTY STATE
+       ====================================================== -->
+
+  <template id="emptyStateTemplate">
+
+    <div class="empty-state">
+
+      <div class="empty-state-icon">◇</div>
+
+      <h3 class="empty-state-title">
+
+        Nothing here yet
+
+      </h3>
+
+      <p class="empty-state-description"></p>
+
+      <button type="button"
+              class="button button-primary empty-state-action"
+              hidden>
+
+        Add Record
+
+      </button>
+
+    </div>
+
+  </template>
+
+  <!-- ======================================================
+       STARTUP FALLBACK
+       ====================================================== -->
+
+  <script>
+
+    window.FAMILIA_APP_READY = false;
+
+    window.addEventListener("load", function () {
+
+      window.setTimeout(function () {
+
+        if (window.FAMILIA_APP_READY) {
+          return;
+        }
+
+        const screen =
+          document.getElementById("startupScreen");
+
+        if (!screen || screen.hidden) {
+          return;
+        }
+
+        const message =
+          document.getElementById("startupMessage");
+
+        const spinner =
+          document.getElementById("startupSpinner");
+
+        const retry =
+          document.getElementById("retryStartupButton");
+
+        const login =
+          document.getElementById("startupLoginLink");
+
+        if (message) {
+
+          message.textContent =
+            "Familia could not finish loading. " +
+            "The application may still be under installation.";
+
+        }
+
+        if (spinner) {
+          spinner.hidden = true;
+        }
+
+        if (retry) {
+          retry.hidden = false;
+        }
+
+        if (login) {
+          login.hidden = false;
+        }
+
+      }, 15000);
+
+    });
+
+    document.getElementById("retryStartupButton")
+      .addEventListener("click", function () {
+
+        window.location.reload();
+
+      });
+
+    // Prevent incomplete forms from submitting
+    // through ordinary browser navigation.
+
+    document.addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+    });
+
+    // Standard dialog close behavior.
+
+    document.addEventListener("click", function (event) {
+
+      const target = event.target.closest(
+        "[data-close-dialog]"
+      );
+
+      if (!target) {
+        return;
+      }
+
+      const dialog = document.getElementById(
+        target.dataset.closeDialog
+      );
+
+      if (dialog && dialog.open) {
+        dialog.close();
+      }
+
+    });
+
+  </script>
+
+  <!-- ======================================================
+       EXTERNAL LIBRARIES
+       ====================================================== -->
+
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+  </script>
+
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/chart.js@4">
+  </script>
+
+  <!-- ======================================================
+       FAMILIA APPLICATION FILES
+       Load dependencies before the main application.
+       ====================================================== -->
+
+  <script defer src="config.js"></script>
+
+  <script defer src="translations.js"></script>
+
+  <script defer src="auth.js"></script>
+
+  <script defer src="finance.js"></script>
+
+  <script defer src="planning.js"></script>
+
+  <script defer src="resources.js"></script>
+
+  <script defer src="settings.js"></script>
+
+  <script defer src="app.js"></script>
+
+</body>
+</html>
